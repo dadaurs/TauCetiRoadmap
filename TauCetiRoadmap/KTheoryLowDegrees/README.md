@@ -1719,7 +1719,7 @@ The `π₀` square with vector-bundle `K₀` commutes on every qcqs `X`. The map
 
 For perfect `F_p`-schemes, prove effective `v`-descent of `Picᶻ` by combining effective `v`-descent of line bundles with the `v`-sheaf property of locally constant integer functions. Descent includes isomorphisms and their scalar automorphisms. Its API consists of the equivalence with the descent groupoid for a `v`-cover, its functoriality in refinement, and symmetric tensor/inverse compatibility (Bhatt–Scholze, Proposition 5.2, p. 18, using Theorem 4.1(ii), pp. 13–14).
 
-*Needs:* §14.1, graded lines; SchemeKTheoryOperations §4.10, effective v-descent of line bundles; EnhancedDerivedSheaves E2.7, sheafification on a fixed small site.
+*Needs:* §14.1, graded lines; PerfectSchemeVDescent §2.5, effective v-descent of line bundles; EnhancedDerivedSheaves E2.7, sheafification on a fixed small site.
 
 **Checks.**
 
