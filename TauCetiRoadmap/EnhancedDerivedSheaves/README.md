@@ -798,18 +798,50 @@ The saturated-lattice theory of BS17 Lemma 6.14 is in the Tau Ceti library and i
 
 ### E1.8 Quasicoherent derived sheaves and base change
 
-**Quasicoherent derived sheaves** (*QuasicoherentDerived*, *PerfectDerived*). For a qcqs scheme `X, Dqc(X)` is the full subcategory of `D∞(O_X)` on the objects whose image in the homotopy category lies in `DQCoh X` of `TauCetiRoadmap.SchemeAndStackFoundations` §2.18 (all cohomology sheaves quasicoherent), read through the instance comparison of Section 0.1, which commutes with cohomology, and `Perf(X) ⊆ Dqc(X)` is the full subcategory of complexes locally representable by bounded complexes of finite projective modules. For `X = Spec R, Dqc(X) ≃ D∞(R)` as ∞-categories, unbounded complexes included, and the target is the lift to mapping spaces of the following equivalence `a_R` of homotopy categories. With `D(R)` under the instance of Section 0.1, `a_R : D(R) ≌ DQCoh (Spec R)` is the composite of the instance comparison of Section 0.1 (into the derived category of `HasDerivedCategory.standard`) with an equivalence `F` of `Coherent.DQCoh.affineEquiv` that comes with a natural isomorphism between `DerivedCategory.Q` followed by `F` and the inclusion of `DQCoh (Spec R)` into `DerivedCategory (Spec R).Modules`, and the termwise associated-sheaf functor `(AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)` followed by `DerivedCategory.Q`. So `a_R` sends the class of a complex K of R-modules to the class of the complex `K~`, and by Mathlib's `AlgebraicGeometry.tildeSelf` (`R~ ≅ O_X`) it sends `R[0]` to `O_X[0]`. This is the equivalence `M ↦ M~` of SchemeAndStackFoundations §2.18, for every commutative ring R (Stacks, Derived Categories of Schemes, Lemma 36.3.5, tag 06Z0, p. 4); §2.18's Lean statement `Coherent.DQCoh.affineEquiv` asserts only that some equivalence `D(R) ≌ DQCoh (Spec R)` exists, and the natural isomorphism is what selects this one. Since `DerivedCategory.Q` is a localization functor and the inclusion is fully faithful, any two such `F` are naturally isomorphic (Mathlib's `CategoryTheory.Localization.liftNatIso`). (BS17 discussion after Lemma 3.18, p. 15; §11.1, pp. 40–41.)
+**Quasicoherent derived sheaves** (*QuasicoherentDerived*, *PerfectDerived*). For a
+qcqs scheme X take the full subcategory `Dqc(X) ⊆ D∞(O_X)` cut out on the homotopy
+category by `TauCeti.AlgebraicGeometry.Coherent.DQCoh X` of SchemeAndStackFoundations
+§2.18, using the cohomology-preserving instance comparison of §0.1. Thus every cohomology
+sheaf is quasicoherent. Use `DQCoh.restrict` on opens and `DQCoh.singleFunctor_obj_mem_iff`
+in degree zero. Take `Perf(X)` to be the full
+subcategory locally represented by bounded complexes of finite projectives.
 
-Provide *QuasicoherentDerived*, *quasicoherentDerived_affine* and *PerfectDerived*. Membership is a condition on objects, so restriction to opens preserves the subcategory by §2.18's `DQCoh.restrict`. Quasicoherence is Mathlib's notion for sheaves of modules on schemes; the affine comparison uses affine acyclicity and the convergence of truncations.
+**Localization and the heart.** For modules and module sheaves express §E1.3's localization
+of cochain complexes at quasi-isomorphisms using [`SSet.IsLocalization`][tc-loc].
+Identify any such localization over complexes with §E1.3's K-injective dg nerve by
+the universal property. Compare maps using `TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv`,
+`rightMappingSpacePiZeroEquiv` and `rightMappingSpacePiAddEquiv`. Identify the standard
+t-structure on the homotopy category with Mathlib's `DerivedCategory.TStructure.t`.
+Show that truncations preserve `Dqc(X)` and that `H⁰` and placement in degree zero
+identify its heart with quasicoherent modules. This uses the enhancement of all
+module sheaves without assuming a presentation of `Dqc(X)` as the derived category
+of the abelian category of quasicoherent modules.
+
+**Affine comparison** (*quasicoherentDerived_affine*). For every commutative ring R lift
+[Tau Ceti's `DQCoh.affineEquiv`][tc-aff] to a t-exact equivalence
+`D∞(R) ≃ Dqc(Spec R)`, including unbounded objects and their mapping spaces.
+Write F for the supplied equivalence on `HasDerivedCategory.standard`. Its
+composite `a_R` with the instance comparison of §0.1 must be the induced
+equivalence on homotopy categories. Prove `a_R(Q K) ≅ Q(K~)` after inclusion,
+naturally in K, via `DQCoh.affineEquivFunctorIso` and the localization comparison
+for `AlgebraicGeometry.tilde.functor R`. Identify the inverse with derived global
+sections and the functor on hearts with `M ↦ M~`. For `g : Spec S → Spec R`
+identify `Lg*(K~) ≃ (S ⊗ᴸ_R K)~` in the enhancement, coherently for identities
+and composites, using K-flat models. ([Stacks, Tag 06Z0](https://stacks.math.columbia.edu/tag/06Z0),
+BS17 §11.1, pp. 40–41.)
+
+*Needs:* §§0.1, E0.3, E1.3, E1.4; SchemeAndStackFoundations §§0.4, 2.6, 2.18; Tau Ceti `SSet.fullEnhancedSubcategory`, `SSet.IsLocalization` and `Coherent.DQCoh.affineEquiv`; Mathlib `DerivedCategory.Q`, `DerivedCategory.TStructure.t`, `SheafOfModules.IsQuasicoherent`, `AlgebraicGeometry.tilde.functor`, `AlgebraicGeometry.tildeSelf` and `CategoryTheory.Localization.liftNatIso`.
 
 **Checks.**
 
 - `O_{Spec R}` corresponds to `R[0]`.
-- For a field k, `F′`, the shift `⟦1⟧` of the derived category of `HasDerivedCategory.standard (ModuleCat k)` followed by `F`, is another equivalence of the type of `Coherent.DQCoh.affineEquiv`. It sends `k[0]` to `O_X[1]`, whose cohomology sheaf in degree `−1` is `O_X`, while `k[0]~` has zero cohomology there. So `F′` admits no natural isomorphism with termwise `M ↦ M~` and cannot replace `F` in `a_k`. The shift is taken in the standard derived category, the source of `F`: the shift of `D(k)` under the instance of Section 0.1 lands in a different category, so `F` cannot follow it.
+- For a field k let `F′` be the shift `⟦1⟧` of the standard derived category
+  followed by F. It takes `k[0]` to `O[1]`, with cohomology in degree `−1`.
+  This fails the comparison on complexes and the heart test.
+- Under `ℤ → 𝔽_p`, the pullback of `(ℤ/p)[0]` has nonzero `H⁻¹`. The affine equivalence
+  is t-exact even though general derived pullback need not be.
 - The zero complex is quasicoherent and perfect.
 - On `Spec ℤ, ⊕_{n∈ℕ} ℤ[0]` is quasicoherent but not perfect.
-
-*Needs:* *enhancedDerived*; *enhancedPushforward*; Section 0.1 (the instance comparison); Tau Ceti `SSet.fullEnhancedSubcategory`; Mathlib `SheafOfModules.IsQuasicoherent`, `AlgebraicGeometry.tilde.functor`, `AlgebraicGeometry.tildeSelf`, `HomologicalComplex`, `DerivedCategory.Q` and `CategoryTheory.Localization.liftNatIso`; `TauCetiRoadmap.SchemeAndStackFoundations` §0.4 (quasi-coherent modules and their direct images), §2.6 (quasi-coherent cohomology) and §2.18 (`DQCoh`, `DQCoh.affineEquiv` with its description by `M ↦ M~`, `DQCoh.restrict`).
 
 **Derived base change on perfect schemes** (*perfectScheme_baseChange*). For a cartesian square of perfect qcqs `𝔽_p`-schemes, `X′ = X ×_Y Y′` with maps `f : X → Y, g : Y′ → Y, f′ : X′ → Y′` and `g′ : X′ → X`, the base-change map `Lg^∗ Rf_∗ K → Rf′_∗ Lg′^∗ K` is an equivalence for every `K ∈ Dqc(X)`. No flatness of g and no boundedness of K is assumed: the square is Tor independent by `TauCeti.isZero_Tor_succ_of_perfectRing`, so this is the perfect case of the Tor-independent base change `torIndependent_baseChange` of `TauCetiRoadmap.SchemeAndStackFoundations` §2.18, stated in the enhancement. (BS17 Lemma 3.18, pp. 14–15.)
 
@@ -1602,6 +1634,38 @@ Supplied by `BordismFormalGroups` F6.5, the quotient/Ind sub-lane: the stable qu
 - Let C be a small k-linear category over a commutative ring k (a dg category concentrated in degree zero) whose Hom modules are flat over k, with each `k → C(X, X), 1 ↦ id_X`, a split injection. Restriction `G : D∞(Mod-C) → D∞(∏_{X ∈ Ob C} Mod k)` between the enhanced derived categories of Layer E1 (right C-modules are additive functors `Cᵒᵖ → Mod k`) is conservative, preserves all colimits and has the left adjoint `N ↦ ⊕_X N(X) ⊗ C(−, X)`, underived because the Hom modules are flat. Its bar resolution is the two-sided bar resolution `B(N, C, C) → N`, and the layers `F dⁿ G(N)[n]` are the summands of its normalized form, with `C(X, X)/k·id` in the inner slots. Flatness cannot be dropped, even with a split unit: for `k = ℤ`, C with one object ∗, `C(∗, ∗) = ℤ[ε]/(2ε, ε²) = ℤ ⊕ (ℤ/2)ε` (unit split, not flat over ℤ) and N representable, `FG(N) = C(∗, ∗) ⊗ᴸ C(∗, ∗)` has `H⁻¹ = Tor₁^ℤ(ℤ/2, ℤ/2) = ℤ/2` while `B(N, C, C)₀ = C(∗, ∗) ⊗ C(∗, ∗)` is concentrated in degree 0. The derived categories cannot be replaced by the dg nerves of all complexes of modules, on which restriction is not conservative: for k a field and `C = k[x]`, `B(k[x]/(x), C, C) → k[x]/(x)` is a quasi-isomorphism but not a homotopy equivalence.
 
 *Needs:* E5:abstract.5; *leftModuleObjects* (E5:abstract.2, for the second Check only); Layer E3 (adjunctions, unit and counit, Kan extensions); E0.4 (stable fibre/cofibre calculus, geometric realizations); E0.6 (`TauCeti.dgNerve`, `TauCeti.dgNerve.rightMappingSpaceIso`, *dgNerve_shift_cone_comparison*); *enhancedDerived* (E1, for the fourth Check only); Mathlib `CategoryTheory.Functor.ReflectsIsomorphisms`.
+
+### E5:abstract.7 Beck–Chevalley descent for an augmented cosimplicial category
+
+**The comparison** (*totalizationComparison*). Work in `SSet.catInfty` of §E0.5. For an augmented
+cosimplicial diagram C presented by a `SSet.CoCartesianFibration` over the nerve of
+Mathlib's `AugmentedSimplexCategory`, use §E0.7 to identify the limit over Δ with
+[`SSet.coCartesianSections`][tc-sections] of the restriction. Evaluation at the initial
+object `[−1]` identifies the augmented sections with `C⁻¹`. Construct
+`θ : C⁻¹ → Tot C` by restriction through this equivalence. Show that evaluation at
+`[0]` after θ is the coaugmentation F and that these comparisons are natural for
+maps preserving coCartesian edges.
+
+**Right adjointability** (*rightAdjointableDescent*). Put `s[m] = [0] ⋆ [m]` and write
+`d_m : Cᵐ → C^{m+1}` for the coface skipping the new first element, so `d_{−1} = F`.
+Assume `d_m ⊣ r_m` for all `m ≥ −1`. For every `α : [m] → [n]` in the augmented
+simplex category require the right mate
+`C(α) r_m → r_n C(sα)` of `d_n C(α) ≃ C(sα) d_m` to be invertible.
+Assume that every cosimplicial object V in `C⁻¹` for which FV admits a split
+augmentation (coherent extra codegeneracies) has a totalization preserved by F.
+Prove that θ has a fully faithful right adjoint, and that θ is an equivalence if
+F is conservative. This is the totalization form of HA Corollary 4.7.5.3, dual to
+the split-realization form in §E5:abstract.6.
+
+*Needs:* §§E0.2, E0.4, E0.5, E0.7, E3.2, E3.4; Mathlib `AugmentedSimplexCategory.inr`; Tau Ceti `SSet.CoCartesianFibration` and `SSet.coCartesianSections`.
+
+**Checks.**
+
+- On the Čech nerve of an identity the diagram is constant. Show that θ is the
+  constant-section functor, inverse to evaluation at `[0]` on objects and mapping spaces.
+- Augment the constant diagram D by the projection `D × D → D` for D the nerve of
+  the category `0 → 1`. The right adjoint sends x to `(x,1)`. The projection preserves
+  limits but sends the noninvertible edge `(id, 0 → 1)` to an identity.
 
 ### Examples
 
@@ -3072,6 +3136,7 @@ All earlier layers.
 - Layer E3 (Kan extensions, adjoints, localizations, mates): `AdicCoefficientsAndComparisons`, `DerivedDeRhamCohomology`, `DiamondEtaleCohomology`, `DiamondSixOperations`, `EtaleDualityAndPerverseSheaves`, `PerfectoidQuotients`, `GeometricSatakeAndFusion`, `HabiroRings`, `PrismaticCohomology`, `RefinedTraceMethods`, `VStackSheavesAndLisseCategories`.
 - Layer E4 (derived completion and reconstruction): `AdicCoefficientsAndComparisons`, `PerfectoidQuotients`, `VStackSheavesAndLisseCategories`, `AInfCohomology`, `CohomologyComparisons`, `EtaleDualityAndPerverseSheaves`, `LefschetzPencilsAndVanishingCycles`, `HabiroCohomologyFoundations`.
 - Layers E5:abstract, E5:presentability and E5:descent (higher algebra, large categories, descent): `GeneralAlgebraicKTheory`, `GeometricSatakeAndFusion`, `HabiroRings`, `HabiroCohomologyFoundations`, `HeckeStacksAndLocalShtukas`, `LanglandsParameterStacks`, `MotivicEtaleKTheory`, `RefinedTraceMethods`, `StableHomotopyKTheory`, `VStackSheavesAndLisseCategories`, `PrismaticCohomology`, `AInfCohomology`.
+- Sections E5:abstract.7 and E1.8 supply the Čech comparison and the affine heart to `PerfectSchemeVDescent` §§4.3 and 4.5.
 - Section E5:abstract.6 (bar and cobar resolutions of an adjunction and their stable layers): `LocalizationOfDGCategories` (two-sided bar resolutions of dg modules).
 - Layer E5:animation (animated rings): `DerivedDeRhamCohomology`, `LanglandsParameterStacks`, `PerfectoidQuotients`, `PrismaticCohomology`, `HabiroCohomologyFoundations`, `RefinedTraceMethods`.
 - Layers E5:cotangent-export and E5:spectra-comparison (animated refinements of the supplied cotangent models): `PrismaticCohomology`, `HabiroRings`, `MotivicEtaleKTheory`, `RefinedTraceMethods`, `StableHomotopyKTheory`.
@@ -3269,3 +3334,32 @@ PerfectoidSpaces' algebra contracts in this table are direct inputs here.
 - [Scholze, *Berkovich motives*] P. Scholze, *Berkovich motives*, author PDF <https://people.mpim-bonn.mpg.de/scholze/BerkovichMotives.pdf>.
 - [Stacks] The Stacks Project Authors, *The Stacks Project*, <https://stacks.math.columbia.edu>: chapters *Commutative Algebra*, *Modules on Sites*, *Cohomology on Sites*, *Derived Categories*, *More on Algebra*, *Local Cohomology*, *Simplicial Spaces*, *Cohomology of Schemes* and *The Cotangent Complex*; results are cited by tag.
 - [Mondal–Reinecke] Shubhodip Mondal and Emanuel Reinecke, *On Postnikov completeness for replete topoi*, arXiv:2210.14146v2 (27 May 2024); Homology Homotopy Appl. 27 (2025), no. 1, 179–196. Locators use arXiv v2: Theorem A (p. 1; proof, p. 11) and Definition 3.5 (p. 8).
+
+### Proof sources for the two comparisons
+
+For §E5:abstract.7 use [`InfinityCat.beckChevalleyDescent_right`][jl-right],
+the right-adjoint part of Jordan and Longpre's
+[`InfinityCat.beckChevalleyDescent_proved`][jl-bc]. Port only the restriction,
+adjoint and split-totalization arguments onto the supplied quasicategory APIs.
+Their [localization and heart proof][jl-derived] uses chain complexes. For §E1.8
+translate `H_i` to `H^{−i}` and identify the localization over complexes before
+transporting the heart. Retain the quasicategory model throughout. A levelwise
+homotopy limit of complete Segal spaces would require its own comparison with
+the limits and monoidal structures used here.
+
+The [release](https://github.com/formal-math-library/quantum-topology/tree/4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf)
+uses its own Lean and Mathlib pins. Build each port on Tau Ceti's pins and use
+ordinary `import` of its public module in a fresh Lean file. Check the proved
+comparison, descent, localization and heart theorems and the identity example
+with `#print axioms`, allowing only `propext`,
+`Classical.choice` and `Quot.sound`. A statement stub, a `sorryAx` dependency or a
+test requiring `Canon` imports fails this check. Follow the
+[porting guidance](../../README.md#porting-existing-work) and retain applicable
+Apache-2.0 notices for adapted code.
+
+[tc-loc]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/AlgebraicTopology/Quasicategory/Localization.lean#L265
+[tc-aff]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/AlgebraicGeometry/Modules/Derived/DQCoh/Affine.lean#L211-L240
+[tc-sections]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/AlgebraicTopology/Quasicategory/CoCartesian/Sections.lean#L49
+[jl-right]: https://github.com/formal-math-library/quantum-topology/blob/4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf/library/Canon/InfinityCat/BeckChevalleyDescent/Proofs/Right.lean#L54-L64
+[jl-bc]: https://github.com/formal-math-library/quantum-topology/blob/4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf/library/Canon/InfinityCat/BeckChevalleyDescent/Proofs.lean#L46-L68
+[jl-derived]: https://github.com/formal-math-library/quantum-topology/blob/4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf/library/Canon/InfinityCat/DerivedCategory/Proofs.lean#L50-L65

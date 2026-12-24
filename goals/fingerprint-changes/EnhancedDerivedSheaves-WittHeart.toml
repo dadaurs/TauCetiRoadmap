@@ -1,0 +1,15 @@
+[[section]]
+key = "EnhancedDerivedSheaves.E1.8"
+from_fp = "49c27344fdcb"
+to_fp = "d228fcc74de0"
+fp_rule = 1
+kind = "strengthened"
+note = "Identify the heart of Dqc and require the enhanced affine equivalence to respect derived pullback coherently."
+
+[[section]]
+key = "EnhancedDerivedSheaves.dgnervefinalityandpresentabilityextensionsgenericfoundationsandstraighteningsuppliedbyBordismFormalGroupsF6.5"
+from_fp = "a8643bf60ef6"
+to_fp = "7b69aa72bbc1"
+fp_rule = 1
+kind = "editorial"
+note = "The downstream list now names PerfectSchemeVDescent as a consumer of E5:abstract.7 and E1.8."
