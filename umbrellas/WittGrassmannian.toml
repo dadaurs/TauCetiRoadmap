@@ -1149,9 +1149,6 @@ sections = [
   "§0.3",
   "§0.4",
   "§0.5",
-  "§0.6",
-  "§0.7",
-  "§0.8",
   "§0.9",
   "§1.1",
   "§1.2",
@@ -2414,6 +2411,12 @@ sections = [
 ]
 
 [[area]]
+name = "IntegralClosureOfIdealsAndReductionsPartII"
+sections = [
+  "§7.1",
+]
+
+[[area]]
 name = "IntegralHeckeAndGaloisDeterminants"
 sections = [
   "§0.1",
@@ -2623,6 +2626,12 @@ sections = [
   "§2.8",
   "§6.1",
   "§6.2",
+]
+
+[[area]]
+name = "LocalFieldsRamificationPartII"
+sections = [
+  "§1.5a",
 ]
 
 [[area]]
@@ -3323,7 +3332,6 @@ sections = [
   "§1.21",
   "§1.22",
   "§1.23",
-  "§2.0",
   "§2.0a",
   "§2.1",
   "§2.2",
